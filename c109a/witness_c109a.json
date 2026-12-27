@@ -1,0 +1,21 @@
+{
+  "constant": "C_109a",
+  "description": "Planar random Euclidean minimum spanning tree constant lower bound adding all k>=5 disjoint isolated star-cluster tail components above R = 113/100",
+  "upstream_base_num": "643383143353",
+  "upstream_base_den": "1000000000000",
+  "upstream_source": "Gup2026-109a-lower (commit 59846da167b3a6e7b8f3f88d466d647c3a6e9fec, program A v2 conservative lower bound)",
+  "previous_record_num": "643383241450",
+  "previous_record_den": "1000000000000",
+  "target_lb_num": "643384",
+  "target_lb_den": "1000000",
+  "r_min_num": "113",
+  "r_min_den": "100",
+  "r_max_num": "2",
+  "r_max_den": "1",
+  "k_min": 5,
+  "k_max": 20,
+  "grid": {
+    "nr": 400,
+    "nu": 400
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "constant": "C_113b",
+  "description": "Three-dimensional random Euclidean minimum matching constant lower bound via nearest-neighbor vertex dual plus disjoint strictly-isolated 3-point Edmonds blossom dual",
+  "previous_record_num": "2934",
+  "previous_record_den": "10000",
+  "target_lb_num": "293612",
+  "target_lb_den": "1000000",
+  "a_num": "3",
+  "a_den": "4",
+  "xcut_num": "294",
+  "xcut_den": "1000",
+  "vertex_grid": {
+    "nx_arb": 1000,
+    "nx_intiv": 2200,
+    "ns_intiv": 1000
+  },
+  "blossom_grid": {
+    "nu": 200,
+    "nv": 200
+  }
+}
