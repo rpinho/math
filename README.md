@@ -13,7 +13,7 @@ Start with the [short retro](RETRO.md): what we did, what broke, what I would do
 
 Every result in one file, with its claim, derivation, checks and verdict copied from the result folders: [PAPER.md](PAPER.md).
 
-On Tao's optimization-constants table, 12 of my pull requests are merged (#227, #229, #239, #251, #258, #259, #300, #307, #308, #310, #311, #373) and 11 are open, as of 27 November 2026. The October merges are older values; most rows below are newer candidates in open PRs.
+On Tao's optimization-constants table, **28 of my pull requests are merged, 5 are live open, and 11 more are certified in the submission queue** as of 27 December 2026. For the full December 2026 live scoreboard and pinned certificate repositories, see **[`rpinho/tao`](https://github.com/rpinho/tao)**; for the 24 new December 2026 Erdős and Ramsey computational records, see **[`rpinho/erdos`](https://github.com/rpinho/erdos)**. The table below preserves the October-November 2026 archive (12 merged PRs at the time of that snapshot: `#227`, `#229`, `#239`, `#251`, `#258`, `#259`, `#300`, `#307`, `#308`, `#310`, `#311`, `#373`) together with our earlier Erdős packets (`#1182`, `#1183`, `#36`, `#293`).
 
 Verification levels are defined in [VERIFICATION_LEVELS.md](VERIFICATION_LEVELS.md). Every bound below is L0 as a whole: AI-written proofs, checkers by the same AI agent unless a row says otherwise, AI reviews, no human referee. The C91 finite certificate is L1 (checked by code from a different model), and the C30 finite parts have exact checks written by the same agent, which is L0 under these definitions. External replays by a different party are linked in the C44, C70, C82 and C86 rows.
 
@@ -42,6 +42,18 @@ Verification levels are defined in [VERIFICATION_LEVELS.md](VERIFICATION_LEVELS.
 | **C<sub>31b</sub>**: four-letter LCS constant ([PR #272](https://github.com/teorth/optimizationproblems/pull/272), not yet on the table) | C<sub>31b</sub> ≥ **0.617356908308** | 14982218/24268325 in PR #272 (Leandre Jack), same operator | Not filed: a precision refinement (2<sup>-30</sup> unit) of Jack's construction, offered to him [on #272](https://github.com/teorth/optimizationproblems/pull/272#issuecomment-6603405770). Separately written (same agent) checker; two AI reviews | [c31b/h9-unit30](c31b/h9-unit30/) |
 | **C<sub>10a</sub>**: real Grothendieck constant ([Tao table 10a](https://teorth.github.io/optimizationproblems/constants/10a.html)) | Recording only: 1.773 ≤ C<sub>10a</sub> ≤ 1.77987164. **Not my bounds** | [SLXCKKM26] and earlier on the table | Replay receipts for Heilman-Jones-Malavolta and Peng; [Tao-table PR #300](https://github.com/teorth/optimizationproblems/pull/300) merged 2026-11-22. No new bound | [c10a](c10a/) |
 | **Tetrahedron cylinder cover**: [openai/math problem 100](https://github.com/openai/math/blob/main/lean/docs/100.md) | C < **0.499613830783714149** (saving 3.86 × 10⁻⁴ below 1/2) | ≈ 5.4 × 10⁻¹⁰ saving (the problem's explicit example) | Hexagon [2610.00304](https://hexagonmath.org/2610.00304); an arXiv submission (17 Oct 2026) is on hold in moderation and not listed as of 7 Nov 2026; reported at [plasma-ai/erdos#55](https://github.com/plasma-ai/erdos/issues/55) and [kisonecat/openai-math#1](https://github.com/kisonecat/openai-math/issues/1) | [tetrahedron-cover](tetrahedron-cover/) |
+
+## December 2026 Erdős & Combinatorial Records (24 New Bounds Across 5 Open Problems)
+
+Alongside the earlier `erdos/1182`, `erdos/1183`, `erdos/36`, and `erdos/293` packets above, **24 new finite computational records across 5 open Erdős and combinatorial table problems** were published in December 2026 (indexed in **[`rpinho/erdos`](https://github.com/rpinho/erdos)**, each with explicit witnesses, zero-shared-code `python3 -O VERIFY.py`, blind adversarial referee `ACCEPT`, and an archived Zenodo DOI):
+
+| Problem | Domain | Records | Verified New Bounds | Repository | Zenodo DOI |
+|---|---|---:|---|---|---|
+| **[Erdős #112](https://www.erdosproblems.com/112)** | Oriented Ramsey $k(n, m)$ | 8 | `k(5,5) >= 128`, `k(7,4) >= 108`, `k(4,6) >= 120`, `k(8,4) >= 116`, `k(6,5) >= 146`, `k(5,6) >= 172`, `k(4,7) >= 154`, `k(6,6) >= 200` | [`rpinho/erdos-112-oriented-ramsey`](https://github.com/rpinho/erdos-112-oriented-ramsey) | [`10.5281/zenodo.25674496`](https://doi.org/10.5281/zenodo.25674496) |
+| **[Erdős #555](https://www.erdosproblems.com/555)** | Multicolor $R_k(C_6)$, $k = 6 \dots 12$ | 7 | `R_6(C_6) >= 29`, `R_7(C_6) >= 34`, `R_8(C_6) >= 39`, `R_9(C_6) >= 44`, `R_10(C_6) >= 49`, `R_11(C_6) >= 55`, `R_12(C_6) >= 60` | [`rpinho/erdos-555-multicolor-c6-ramsey`](https://github.com/rpinho/erdos-555-multicolor-c6-ramsey) | [`10.5281/zenodo.25676789`](https://doi.org/10.5281/zenodo.25676789) |
+| **[Erdős #558](https://www.erdosproblems.com/558)** | Bipartite $R_2(K_{s,t})$ | 5 | `R_2(K_{3,7}) >= 45`, `R_2(K_{3,8}) >= 53`, `R_2(K_{4,5}) >= 45`, `R_2(K_{4,6}) >= 49`, `R_2(K_{4,7}) >= 57` | [`rpinho/erdos-558-bipartite-ramsey`](https://github.com/rpinho/erdos-558-bipartite-ramsey) | [`10.5281/zenodo.25677478`](https://doi.org/10.5281/zenodo.25677478) |
+| **[Erdős #181](https://www.erdosproblems.com/181)** | Hypercube Ramsey $R(Q_4, Q_4)$ | 1 | `R(Q_4, Q_4) >= 26` ($G_{25} = C_5[C_5]$) | [`rpinho/erdos-181-hypercube-ramsey`](https://github.com/rpinho/erdos-181-hypercube-ramsey) | [`10.5281/zenodo.25678360`](https://doi.org/10.5281/zenodo.25678360) |
+| **[Erdős #835](https://www.erdosproblems.com/835)** | Johnson Graph $\chi(J(n, w))$ | 3 | `chi(J(14,7)) <= 13`, `chi(J(15,7)) <= 14`, `chi(J(16,8)) <= 14` | [`rpinho/erdos-835-johnson-coloring`](https://github.com/rpinho/erdos-835-johnson-coloring) | [`10.5281/zenodo.25679188`](https://doi.org/10.5281/zenodo.25679188) |
 
 ## Conjectures
 
@@ -102,8 +114,8 @@ All the certificates now live here, one folder per constant. The old repositorie
 | [c10a](c10a/) | [c10a-certificate-replay](https://github.com/rpinho/c10a-certificate-replay) | `f62e496` |
 | [tetrahedron-cover](tetrahedron-cover/) | [tetrahedron-cylinder-cover](https://github.com/rpinho/tetrahedron-cylinder-cover) | `9a8438d` |
 
-Results for other people's published papers — exact optima, settled open cases and certificates for
-numbers that were only conjectured — are in [friends/](friends/README.md), in the same format.
+Results for other people's published papers (exact optima, settled open cases, and certificates for
+numbers that were only conjectured) are in [friends/](friends/README.md), in the same format.
 
 ## How to check a result
 
