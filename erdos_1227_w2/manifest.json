@@ -1,0 +1,114 @@
+{
+  "bundle": "erdos_1227_w2",
+  "problems": [
+    "160",
+    "864",
+    "357"
+  ],
+  "witnesses": [
+    {
+      "problem": "erdos_160",
+      "path": "witnesses/e160_k9_n132.txt",
+      "bytes": 264,
+      "sha256": "4199d6f1edef5f319a6c6b6f68e7661686c2dc71c8cf08ad0a97aec99847b44a",
+      "k": 9,
+      "N": 132
+    },
+    {
+      "problem": "erdos_160",
+      "path": "witnesses/e160_k10_n164.txt",
+      "bytes": 328,
+      "sha256": "fe1bd7ff55b4bbc412d5dd7c017faa69b3a4650ee19c1ab0d2a05f98164e49d5",
+      "k": 10,
+      "N": 164
+    },
+    {
+      "problem": "erdos_160",
+      "path": "witnesses/e160_k11_n204.txt",
+      "bytes": 427,
+      "sha256": "d8eebc1ae9b5479d6a03790475cedc40fe4500d82814a0c4d7ec9675dbc9fb09",
+      "k": 11,
+      "N": 204
+    },
+    {
+      "problem": "erdos_160",
+      "path": "witnesses/e160_k12_n248.txt",
+      "bytes": 538,
+      "sha256": "b0756bb0d6b565e9138f07e90b2d1e0fbd2f4575cd0da09547bedbafe83782d3",
+      "k": 12,
+      "N": 248
+    },
+    {
+      "problem": "erdos_864",
+      "path": "witnesses/e864_n200_s22.txt",
+      "bytes": 74,
+      "sha256": "5c52926bbb4f8fb79bfa0eb1adc20ef14573c5b8f65abd9ff28bf115dc133780",
+      "N": 200,
+      "size": 22
+    },
+    {
+      "problem": "erdos_864",
+      "path": "witnesses/e864_n300_s25.txt",
+      "bytes": 88,
+      "sha256": "fd8028282ee833ca3d6c0f8f3954f112d5e2a4ede09ceac0f5898aa08b764120",
+      "N": 300,
+      "size": 25
+    },
+    {
+      "problem": "erdos_864",
+      "path": "witnesses/e864_n500_s31.txt",
+      "bytes": 115,
+      "sha256": "dd781bfd1b667abc5664a0d504d4f82693c895915ec5e2f885d3dfb4cc77db9c",
+      "N": 500,
+      "size": 31
+    },
+    {
+      "problem": "erdos_864",
+      "path": "witnesses/e864_n1000_s42.txt",
+      "bytes": 162,
+      "sha256": "638b584745ff4b44949f9c5694d75c8f70e38c49cfe8adb16476fa659ca4c679",
+      "N": 1000,
+      "size": 42
+    },
+    {
+      "problem": "erdos_357",
+      "path": "witnesses/e357_k30_n89.txt",
+      "bytes": 90,
+      "sha256": "054fe0e8295e0b42f766b03d285482bc46d92e41f4c4f6582c87c1b2aefad720",
+      "k": 30,
+      "N": 89
+    },
+    {
+      "problem": "erdos_357",
+      "path": "witnesses/e357_k32_n100.txt",
+      "bytes": 95,
+      "sha256": "e81e43c23e5db33f9a22c759a2886d7f55eeba519d567e4379da985cada875d9",
+      "k": 32,
+      "N": 100
+    },
+    {
+      "problem": "erdos_357",
+      "path": "witnesses/e357_k35_n119.txt",
+      "bytes": 115,
+      "sha256": "ee1c4d6c236aea2edc3b88b91b00bd86b8de9381d80b85d1e95fcad5e91ca33a",
+      "k": 35,
+      "N": 119
+    },
+    {
+      "problem": "erdos_357",
+      "path": "witnesses/e357_k40_n166.txt",
+      "bytes": 146,
+      "sha256": "0086069674fda02895fbe110028dc74bc96e63aaffc6a8ac597717297ac80b47",
+      "k": 40,
+      "N": 166
+    },
+    {
+      "problem": "erdos_357",
+      "path": "witnesses/e357_k45_n224.txt",
+      "bytes": 169,
+      "sha256": "194451db541b82f51c018af4c215c8bf0eff80fab50e62e33599dd1c84eb4e4f",
+      "k": 45,
+      "N": 224
+    }
+  ]
+}
