@@ -1,6 +1,6 @@
 # Math certificates
 
-![Terence Tao's optimization constants: new bounds](assets/banner.png)
+![rpinho/math: Tao Constants, Erdős Records & Certified Math](assets/social_preview.png)
 
 Part of my AI-for-science work: [biology](https://github.com/rpinho/ai-biology) ·
 [physics](https://github.com/rpinho/ai-physics).
