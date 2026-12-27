@@ -1,0 +1,64 @@
+{
+  "problem": "Erdos #86: ex(Q_n, C_4)",
+  "url": "https://www.erdosproblems.com/86",
+  "oeis": "A245762",
+  "scope": "Explicit finite constructive lower bounds for C_4-free subgraphs of Q_10, Q_11, Q_12, and Q_13 exceeding the general Brass-Harborth-Nienborg (1995) lower bound and recursive doubling from prior dimensions. The general asymptotic conjecture in Erdos #86 remains open.",
+  "witnesses": [
+    {
+      "problem": "Erdos #86",
+      "n": 10,
+      "vertices": 1024,
+      "total_qn_edges": 5120,
+      "edges": 3324,
+      "bhn_1995_general_lower_bound": 3289,
+      "doubling_from_prev_dim": 3320,
+      "spin_glass_ceiling": 3328,
+      "gain_over_bhn_1995": 35,
+      "path": "witnesses/q10_e3324.txt",
+      "bytes": 26035,
+      "sha256": "ad77c5082fa4f36b7d67b071fc60fc4050096a2084afa66e63f9f6ff3efe9b3a"
+    },
+    {
+      "problem": "Erdos #86",
+      "n": 11,
+      "vertices": 2048,
+      "total_qn_edges": 11264,
+      "edges": 7245,
+      "bhn_1995_general_lower_bound": 7161,
+      "doubling_from_prev_dim": 7160,
+      "spin_glass_ceiling": 7296,
+      "gain_over_bhn_1995": 84,
+      "path": "witnesses/q11_e7245.txt",
+      "bytes": 64595,
+      "sha256": "045b7ccb12c15a5f9e70e05d03fa5f8c5e952c01079ae53f21da9f6cb627790f"
+    },
+    {
+      "problem": "Erdos #86",
+      "n": 12,
+      "vertices": 4096,
+      "total_qn_edges": 24576,
+      "edges": 15646,
+      "bhn_1995_general_lower_bound": 15481,
+      "doubling_from_prev_dim": 15514,
+      "spin_glass_ceiling": 15701,
+      "gain_over_bhn_1995": 165,
+      "path": "witnesses/q12_e15646.txt",
+      "bytes": 147979,
+      "sha256": "41c545846b297ae4fa68ae4f38f371dbcbecb83a7b23ddc0634ae4a070a6936d"
+    },
+    {
+      "problem": "Erdos #86",
+      "n": 13,
+      "vertices": 8192,
+      "total_qn_edges": 53248,
+      "edges": 33598,
+      "bhn_1995_general_lower_bound": 33270,
+      "doubling_from_prev_dim": 33340,
+      "spin_glass_ceiling": 33792,
+      "gain_over_bhn_1995": 328,
+      "path": "witnesses/q13_e33598.txt",
+      "bytes": 326878,
+      "sha256": "0c470c951638ad527e772905eca6add692dde92cc12d5593aa9968fda553cda9"
+    }
+  ]
+}
