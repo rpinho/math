@@ -1,6 +1,9 @@
 # Erdős #86: Explicit Finite Lower Bounds for $C_4$-Free Subgraphs of $Q_{10}$, $Q_{11}$, $Q_{12}$, and $Q_{13}$
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25698850.svg)](https://doi.org/10.5281/zenodo.25698850)
+
 **Problem:** [Erdős Problem #86](https://www.erdosproblems.com/86) (Open; OEIS [A245762](https://oeis.org/A245762))  
+**Zenodo Archive:** [10.5281/zenodo.25698850](https://doi.org/10.5281/zenodo.25698850) (Concept DOI: [10.5281/zenodo.25698849](https://doi.org/10.5281/zenodo.25698849))  
 **Definition:** Let $Q_n$ be the $n$-dimensional hypercube graph on $2^n$ vertices and $n 2^{n-1}$ edges. Define $f(n) = \mathrm{ex}(Q_n, C_4)$ as the maximum number of edges in a subgraph of $Q_n$ containing no 4-cycle ($C_4$).  
 **Scope:** This packet provides four explicit, machine-verified $C_4$-free subgraphs of $Q_{10}$, $Q_{11}$, $Q_{12}$, and $Q_{13}$ establishing finite constructive lower bounds above the general Brass-Harborth-Nienborg (1995) lower bound and above parity-doubling from prior dimensions. This comparison covers the cited published baselines; stronger published or unpublished constructions may exist, and the asymptotic conjecture of Erdős #86 remains open.
 

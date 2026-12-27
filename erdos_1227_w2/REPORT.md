@@ -1,5 +1,9 @@
 # Open Erdős Problems Wave 2: Explicit Machine-Verified Finite Witnesses for #160, #864, and #357
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25698850.svg)](https://doi.org/10.5281/zenodo.25698850)
+
+**Zenodo Archive:** [10.5281/zenodo.25698850](https://doi.org/10.5281/zenodo.25698850) (Concept DOI: [10.5281/zenodo.25698849](https://doi.org/10.5281/zenodo.25698849))
+
 This packet contains 13 explicit, machine-verified finite combinatorial witnesses across three open Erdős problems ([Erdős #160](https://www.erdosproblems.com/160), [Erdős #864](https://www.erdosproblems.com/864), and [Erdős #357](https://www.erdosproblems.com/357)), together with the C++17 search programs (`solvers/`), a SHA-256 manifest (`manifest.json`), and two independently written, zero-shared-code pure-integer Python verifiers (`verify_a.py` and `verify_b.py`).
 
 **Scope note:** All three asymptotic Erdős problems remain open. Each witness establishes a finite constructive bound via exact integer verification. Comparisons against OEIS cutoffs and general analytic constructions are provided for context; stronger published or unpublished finite constructions may exist outside the cited sources.
