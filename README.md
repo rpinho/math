@@ -2,8 +2,8 @@
 
 ![rpinho/math: Tao Constants, Erdős Records & Certified Math](assets/social_preview.png)
 
-Part of my AI-for-science work: [biology](https://github.com/rpinho/ai-biology) ·
-[physics](https://github.com/rpinho/ai-physics).
+Part of my AI-for-science work: [biology](https://github.com/rpinho/biology) ·
+[physics](https://github.com/rpinho/physics) · [lean](https://github.com/rpinho/lean) · [space](https://github.com/rpinho/space).
 
 Explicit, machine-checkable bounds on open optimization constants. Each result comes with an exact certificate
 and at least one separately written exact checker (written by the same AI agent unless a row says otherwise). Each constant has its own folder here. The older repositories are archived, so links
@@ -13,7 +13,7 @@ Start with the [short retro](RETRO.md): what we did, what broke, what I would do
 
 Every result in one file, with its claim, derivation, checks and verdict copied from the result folders: [PAPER.md](PAPER.md).
 
-On Tao's optimization-constants table, **28 of my pull requests are merged, 5 are live open, and 11 more are certified in the submission queue** as of 27 December 2026. For the full December 2026 live scoreboard and pinned certificate repositories, see **[`rpinho/tao`](https://github.com/rpinho/tao)**; for the 24 new December 2026 Erdős and Ramsey computational records, see **[`rpinho/erdos`](https://github.com/rpinho/erdos)**. The table below preserves the October-November 2026 archive (12 merged PRs at the time of that snapshot: `#227`, `#229`, `#239`, `#251`, `#258`, `#259`, `#300`, `#307`, `#308`, `#310`, `#311`, `#373`) together with our earlier Erdős packets (`#1182`, `#1183`, `#36`, `#293`).
+On Tao's optimization-constants table, **28 of my pull requests are merged, 5 are live open, and 11 more are certified in the submission queue** as of 27 December 2026. For the archived December 2026 Tao live scoreboard (including all 20 standalone `*-cert` repositories), see **[`rpinho/tao`](https://github.com/rpinho/tao)** (archived, consolidated into `rpinho/math`); for the archived index of 24 new December 2026 Erdős and Ramsey computational records, see **[`rpinho/erdos`](https://github.com/rpinho/erdos)** (archived, consolidated into `rpinho/math`). The table below preserves the October-November 2026 archive (12 merged PRs at the time of that snapshot: `#227`, `#229`, `#239`, `#251`, `#258`, `#259`, `#300`, `#307`, `#308`, `#310`, `#311`, `#373`) together with our earlier Erdős packets (`#1182`, `#1183`, `#36`, `#293`).
 
 Verification levels are defined in [VERIFICATION_LEVELS.md](VERIFICATION_LEVELS.md). Every bound below is L0 as a whole: AI-written proofs, checkers by the same AI agent unless a row says otherwise, AI reviews, no human referee. The C91 finite certificate is L1 (checked by code from a different model), and the C30 finite parts have exact checks written by the same agent, which is L0 under these definitions. External replays by a different party are linked in the C44, C70, C82 and C86 rows.
 
@@ -54,6 +54,17 @@ Alongside the earlier `erdos/1182`, `erdos/1183`, `erdos/36`, and `erdos/293` pa
 | **[Erdős #558](https://www.erdosproblems.com/558)** | Bipartite $R_2(K_{s,t})$ | 5 | `R_2(K_{3,7}) >= 45`, `R_2(K_{3,8}) >= 53`, `R_2(K_{4,5}) >= 45`, `R_2(K_{4,6}) >= 49`, `R_2(K_{4,7}) >= 57` | [`rpinho/erdos-558-bipartite-ramsey`](https://github.com/rpinho/erdos-558-bipartite-ramsey) | [`10.5281/zenodo.25677478`](https://doi.org/10.5281/zenodo.25677478) |
 | **[Erdős #181](https://www.erdosproblems.com/181)** | Hypercube Ramsey $R(Q_4, Q_4)$ | 1 | `R(Q_4, Q_4) >= 26` ($G_{25} = C_5[C_5]$) | [`rpinho/erdos-181-hypercube-ramsey`](https://github.com/rpinho/erdos-181-hypercube-ramsey) | [`10.5281/zenodo.25678360`](https://doi.org/10.5281/zenodo.25678360) |
 | **[Erdős #835](https://www.erdosproblems.com/835)** | Johnson Graph $\chi(J(n, w))$ | 3 | `chi(J(14,7)) <= 13`, `chi(J(15,7)) <= 14`, `chi(J(16,8)) <= 14` | [`rpinho/erdos-835-johnson-coloring`](https://github.com/rpinho/erdos-835-johnson-coloring) | [`10.5281/zenodo.25679188`](https://doi.org/10.5281/zenodo.25679188) |
+
+## Additional Standalone Math Repositories & Archived Indexes
+
+| Repository | Summary | Notes |
+|---|---|---|
+| [`c100-triangle-certificate`](https://github.com/rpinho/c100-triangle-certificate) | Integer certificate and independent verifiers for `C_100 <= 276167/500000 = 0.552334` (planar sets avoiding a unit equilateral triangle). | Merged in Tao table ([PR #660](https://github.com/teorth/optimizationproblems/pull/660)) |
+| [`erdos-597-books`](https://github.com/rpinho/erdos-597-books) | Erdős Problem #597 (`omega_1^2 -> (omega_1*omega, K_{1,1,m})^2`, `K_4 - e` and `C_4`), checked in Lean 4. | Cross-indexed in [`rpinho/lean`](https://github.com/rpinho/lean) |
+| [`claude-conjectures`](https://github.com/rpinho/claude-conjectures) | Independent raw-data verification hub for Anthropic's Claude Conjectures catalog (scripts, controls, and reproducible results). | Cross-model verification hub |
+| [`solved-one`](https://github.com/rpinho/solved-one) | Solved One: open problems with exact checkers where CI accepts a strictly better certificate file. | Agent-facing benchmark |
+| [`rpinho/tao`](https://github.com/rpinho/tao) | Archived snapshot indexing 44 certified Tao Table of Constants records (including 20 standalone December 2026 `*-cert` repositories). | Archived; consolidated here |
+| [`rpinho/erdos`](https://github.com/rpinho/erdos) | Archived snapshot indexing the 24 December 2026 Erdős and combinatorial table records (`#112`, `#555`, `#558`, `#181`, `#835`). | Archived; consolidated here |
 
 ## Conjectures
 
