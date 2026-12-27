@@ -42,6 +42,7 @@ SPEC = {
     "lam": None,             # f(w: dict) -> arb           (out_iv = lam * r_iv)
     "slack1": None,          # f(env: dict) -> arb
     "slack2": None,          # f(env: dict) -> arb
+    "slack2_basu": None,     # f(env: dict) -> arb  (Basu-literal certificateNeighborSum)
 }
 
 MAX_DEPTH = 48
@@ -466,7 +467,7 @@ def build_env(a, b, w, consts, t_D, cap):
 
 
 def layer3_margins(w, consts, t_D, cap, rep):
-    missing = [k for k in ("e0", "pad", "lam", "slack1", "slack2") if SPEC[k] is None]
+    missing = [k for k in ("e0", "pad", "lam", "slack1", "slack2", "slack2_basu") if SPEC[k] is None]
     if consts is None:
         missing.append("Lemma 2 constants")
     if missing:
@@ -479,6 +480,7 @@ def layer3_margins(w, consts, t_D, cap, rep):
     nboxes = 0
     min1 = None
     min2 = None
+    min2_basu = None
     for i in range(len(tp) - 1):
         a0 = max(Fraction(tp[i]), lo_end)
         b0 = min(Fraction(tp[i + 1]), hi_end)
@@ -495,22 +497,25 @@ def layer3_margins(w, consts, t_D, cap, rep):
                 env = build_env(a, b, w, consts, t_D, cap)
                 s1 = SPEC["slack1"](env)
                 s2 = SPEC["slack2"](env)
+                s2b = SPEC["slack2_basu"](env)
             except Exception as exc:
                 rep.add("L3.margins", False, "hook raised on [%s,%s]: %r" % (a, b, exc))
                 return
-            if not (isinstance(s1, arb) and isinstance(s2, arb)):
+            if not (isinstance(s1, arb) and isinstance(s2, arb) and isinstance(s2b, arb)):
                 rep.add("L3.margins", False, "slack hooks must return arb")
                 return
-            if s1.lower() > 0 and s2.lower() > 0:
+            if s1.lower() > 0 and s2.lower() > 0 and s2b.lower() > 0:
                 nboxes += 1
                 if min1 is None or s1.lower() < min1:
                     min1 = s1.lower()
                 if min2 is None or s2.lower() < min2:
                     min2 = s2.lower()
+                if min2_basu is None or s2b.lower() < min2_basu:
+                    min2_basu = s2b.lower()
                 continue
-            if s1.upper() <= 0 or s2.upper() <= 0:
-                rep.add("L3.margins", False, "slack certainly <= 0 on [%s,%s]: slack1=%s slack2=%s"
-                        % (a, b, fmt(s1), fmt(s2)))
+            if s1.upper() <= 0 or s2.upper() <= 0 or s2b.upper() <= 0:
+                rep.add("L3.margins", False, "slack certainly <= 0 on [%s,%s]: slack1=%s slack2=%s slack2_basu=%s"
+                        % (a, b, fmt(s1), fmt(s2), fmt(s2b)))
                 return
             if dep >= MAX_DEPTH:
                 rep.add("L3.margins", False, "undecided at max depth on [%s,%s]" % (a, b))
@@ -519,8 +524,10 @@ def layer3_margins(w, consts, t_D, cap, rep):
             stack.append((mid, b, dep + 1))
             stack.append((a, mid, dep + 1))
     rep.add("L3.margins", nboxes > 0,
-            "%d certified boxes; min lower(slack1)=%s, min lower(slack2)=%s"
-            % (nboxes, fmt(min1) if min1 is not None else "-", fmt(min2) if min2 is not None else "-"))
+            "%d certified boxes; min lower(slack1)=%s, min lower(slack2)=%s, min lower(slack2_basu)=%s"
+            % (nboxes, fmt(min1) if min1 is not None else "-",
+               fmt(min2) if min2 is not None else "-",
+               fmt(min2_basu) if min2_basu is not None else "-"))
 
 
 # --------------------------------------------------------------------------
@@ -530,6 +537,8 @@ def layer4(w, rep):
     cv = w["conversion"]
     D, K, U, c, m, J = (cv[k] for k in CONV_KEYS)
     P = w["prior_record_bound"]
+    rep.add("L4.D_cap", D + 1 <= 2 ** 40, "D+1=%d <= 2^40" % (D + 1))
+    rep.add("L4.c_exact", c == 4, "c=%d == 4 (quarter-gamma square chart)" % c)
     rep.add("L4.m_min", m >= 10 ** 9, "m=%d >= 10^9" % m)
     rep.add("L4.K_range", 0 <= K <= U, "0 <= K=%d <= U=%d" % (K, U))
     lhs = 10 * K + 100
@@ -584,6 +593,11 @@ def _lam(w):
     return A(w["schedule"]["outer_tenths"], 10)
 
 
+def _basu_primL(u, c_basu):
+    v = u.log()
+    return u * u * (v / 2 - A(1, 4)) + c_basu * u * (v - 1)
+
+
 def _lemma2(lat):
     k0 = lat["k0"]
     Lp = lat["Lp"]
@@ -594,8 +608,32 @@ def _lemma2(lat):
     BL = (arb(k0) * (arb(k0).log() - 1) - arb(k0 - 1) * pi.log()) / 2 - Lp
     C1 = 2 * pi.sqrt() / one_minus
     C2 = pi / one_minus ** 2
+    # Basu-literal certificateNeighborSum constants (GammaNeighborSums.lean:137-146):
+    # exact 196 short vectors (norm^2 <= 64), radius-8 cutoff, correction c_basu = 9/10.
+    short = [n for n in lat["norms"] if n <= 64]
+    _require(len(short) == 196, "expected 196 short lattice vectors with norm^2 <= 64")
+    s_shells = sorted(Counter(short).items())
+    b_Lp = arb(0)
+    b_S1p = arb(0)
+    b_S2p = arb(0)
+    for n, mult in s_shells:
+        an = arb(n)
+        b_Lp += arb(mult) * an.log()
+        b_S1p += arb(mult) / an.sqrt()
+        b_S2p += arb(mult) / an
+    b_Lp = b_Lp * A(1, 2)
+    c_basu = A(9, 10)
+    mid = pi * (arb(8) + c_basu) ** 2 - 1
+    b_baseL = b_Lp + (mid - 196) * arb(8).log()
+    b_F8 = _basu_primL(arb(8), c_basu)
+    b_base1 = b_S1p + (mid - 196) / 8
+    b_base2 = b_S2p + (mid - 196) / 64
+    b_p1 = arb(8) + c_basu * arb(8).log()
+    b_p2 = arb(8).log() - c_basu / 8
     return {"eta0": eta0, "CL": CL, "BL": BL, "C1": C1, "C2": C2,
-            "S1p": lat["S1p"], "S2p": lat["S2p"]}
+            "S1p": lat["S1p"], "S2p": lat["S2p"],
+            "b_c": c_basu, "b_baseL": b_baseL, "b_F8": b_F8,
+            "b_base1": b_base1, "b_base2": b_base2, "b_p1": b_p1, "b_p2": b_p2}
 
 
 def _diskcell_valid(w, consts):
@@ -749,7 +787,48 @@ def _compute_margins(env):
 
     slack1_iv = gain_iv - cost_iv - growth_iv
     slack2_iv = slope_iv - (T_iv + e / million) * (cost_iv + err_iv)
-    return slack1_iv, slack2_iv
+
+    # Basu-literal unchanged certificateNeighborSum separation slack:
+    # Monotone in N: d/dN [(N-1)/2 log(t^2 V) - L_basu(N)] = log(sqrt(V)/u_scaled) > 0,
+    # and S1_basu, S2_basu increase in N, so evaluating at N_hi = N_iv.upper() is rigorous.
+    # Algebraically cancel log(t) via 2*pi*primL(u,c) = (N - pi*c^2)*log(u) - pi/2*u^2 - 2*pi*c*u.
+    N_hi = N_iv.upper()
+    n_hi = N_hi - e2
+    c_b = consts["b_c"]
+    u_scaled = (N_hi / pi).sqrt() - c_b * e
+    u_basu = u_scaled * t_iv
+    _require(u_basu.lower() > 8, "Basu tail u(N) > 8 violated")
+    S1_basu = consts["b_base1"] + 2 * pi * (u_basu + c_b * u_basu.log() - consts["b_p1"])
+    S2_basu = consts["b_base2"] + 2 * pi * (u_basu.log() - c_b / u_basu - consts["b_p2"])
+    basu_const_term = (consts["b_baseL"] - 2 * pi * consts["b_F8"]) * e2
+    basu_tail_core = (
+        -(N_hi - pi * c_b ** 2 * e2) * u_scaled.log()
+        + (pi * c_b ** 2 - 1) * e2 * t_iv.log()
+        + pi * u_scaled ** 2 / 2
+        + 2 * pi * c_b * e * u_scaled
+        - basu_const_term
+    )
+
+    def X_basu(w_):
+        Vw = V(w_)
+        _require(Vw.sqrt().lower() > u_scaled.upper(), "Basu X monotonicity violated")
+        return (
+            n_hi * ((1 + e2 / n_hi).log() + Vw.log()) / 2
+            + basu_tail_core
+            + (omega_iv * (w_ + rad_iv) * t_iv).log() * e2
+        )
+
+    N_cell_hi = N_hi * t_iv ** 2
+    hermite_basu_iv = (
+        _imax(X_basu(r_iv), X_basu(out_iv) - gain_iv)
+        + (S1_basu * e2) / 2
+        + (S2_basu * e2) / 4
+        + (2 * N_cell_hi * x_iv ** 2).log() * e2 / x_iv
+    )
+    err_basu_iv = _imax(hermite_basu_iv + ln64 * e2, Z_iv * ln64 * e2) + common_iv
+    slack2_basu_iv = slope_iv - (T_iv + e / million) * (cost_iv + err_basu_iv)
+
+    return slack1_iv, slack2_iv, slack2_basu_iv
 
 
 def _ensure_slacks(env):
@@ -767,6 +846,7 @@ SPEC["pad"] = _pad
 SPEC["lam"] = _lam
 SPEC["slack1"] = lambda env: _ensure_slacks(env)[0]
 SPEC["slack2"] = lambda env: _ensure_slacks(env)[1]
+SPEC["slack2_basu"] = lambda env: _ensure_slacks(env)[2]
 
 
 # --------------------------------------------------------------------------
@@ -849,6 +929,13 @@ def _m_slack2(w):
     w["schedule"]["slope_num"] = 1
 
 
+def _m_c3(w):
+    # Red-team control: mutate c=4 -> 3 with adjusted m, J (invalid for square chart).
+    w["conversion"]["c"] = 3
+    w["conversion"]["m"] = 16741958327
+    _recompute_J(w)
+
+
 CONTROLS = (
     ("slope_offset 3 -> 2 (cap too small)", _m_offset, "L1.domination", False),
     ("K -> K - 1", _m_K, "L1.K_dom_d2", False),
@@ -857,6 +944,7 @@ CONTROLS = (
     ("U -> U - 1, J recomputed", _m_U_gap, "L4.KU_gap", False),
     ("U -> K - 1, J recomputed", _m_U_lt_K, "L4.K_range", False),
     ("m -> m - 1, J recomputed", _m_m, "L4.625J", False),
+    ("c -> 3, m adjusted, J recomputed", _m_c3, "L4.c_exact", False),
     ("prior_record_bound -> J", _m_prior, "L4.record", False),
     ("t_partition end -> end - 1", _m_cover, "L3.coverage", False),
     ("t_partition entries 8/9 swapped", _m_swap, "L3.partition_increasing", False),
@@ -883,9 +971,9 @@ def run_controls(base):
         all_ok = all_ok and rejected
         print("  [%s] %-42s expect %-24s failed: %s"
               % ("REJECTED" if rejected else "ACCEPTED!", name, expect, ", ".join(rep.failed()) or "none"))
-    distinct = len(names) == 12 and len(CONTROLS) == 12
+    distinct = len(names) == 13 and len(CONTROLS) == 13
     if not distinct:
-        print("  control set is not 12 distinct mutations")
+        print("  control set is not 13 distinct mutations")
     return all_ok and distinct
 
 
@@ -911,7 +999,7 @@ def main(argv):
         else:
             print("VERDICT: REJECT (unresolved checks: %s)" % ", ".join(unspec))
         return 1
-    print("VERDICT: PASS (all 4 layers certified, 12/12 negative controls rejected)")
+    print("VERDICT: PASS (all 4 layers certified, 13/13 negative controls rejected)")
     return 0
 
 

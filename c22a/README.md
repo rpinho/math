@@ -6,7 +6,7 @@ $$
 C_{22a} < \frac{107110491}{12500000} = \frac{856883928}{10^8} = 8.56883928
 $$
 
-via a new degree-$(28, 16)$ pure $(r, w)$ polynomial meridional vortex (`deg_F = 28`, `deg_Qr = 28`, `deg_Qw = 16`, `D = 10^8`) paired with a degree-$(42, 24)$ exact algebraic square-root lower-bound polynomial `P(r, w)` (`Z = 10^6`).
+via a new degree-$(28, 16)$ pure $(r, w)$ polynomial meridional vortex (`deg_F = 28`, `deg_Qr = 28`, `deg_Qw = 16`, `D = 10^8`) paired with a degree-$(42, 24)$ auxiliary polynomial `P(r, w)` (`Z = 10^6`) approximating $E^{-1/4}$ in the exact algebraic square-root minorant $L = E P^2 (3 - E P^4)/2 \le \sqrt{E}$.
 
 Strictly improves:
 - `[Tir2026-22a-v4]` (`< 856883943 / 10^8 = 8.56883943*`, degree `26 / (26, 14)`) by `-1.5e-7` (`-1.637e-7` unrounded);

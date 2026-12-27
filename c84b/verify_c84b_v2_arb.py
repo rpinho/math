@@ -468,26 +468,48 @@ def gibbs_integrals(P, md):
         wv, y = weight(z, analytic)
         return wv * horner(rem_c, y)
 
+    def f_psi(z, analytic):
+        wv, y = weight(z, analytic)
+        return wv * horner(psi_c, y)
+
+    def f_logL(z, analytic):
+        return weight(z, analytic)[0] * z.log(analytic)
+
+    def f_log1mL(z, analytic):
+        return weight(z, analytic)[0] * (1 - z).log(analytic)
+
     d_lo, half, d_hi = A(DELTA), A(Fraction(1, 2)), A(1 - DELTA)
     z1, z2 = integrate(f_z, d_lo, half), integrate(f_z, half, d_hi)
     n1, n2 = integrate(f_n, d_lo, half), integrate(f_n, half, d_hi)
+    p1_i, p2_i = integrate(f_psi, d_lo, half), integrate(f_psi, half, d_hi)
+    l1_i, l2_i = integrate(f_logL, d_lo, half), integrate(f_logL, half, d_hi)
+    m1_i, m2_i = integrate(f_log1mL, d_lo, half), integrate(f_log1mL, half, d_hi)
 
     # [0, delta]: int L^{e2} h(L) dL with h = (1-L)^{e1} exp(-2cs psi) [phi_rem] enclosed on the ball.
     lb0 = arb(0).union(d_lo)
     y0 = 2 * lb0 - 1
     h0 = (e1 * (1 - lb0).log() - k2 * horner(md.psi_a, y0)).exp()
     p0 = A(2 * c * s - c)
-    w0 = (p0 * d_lo.log()).exp() / p0
+    ld_lo = d_lo.log()
+    w0 = (p0 * ld_lo).exp() / p0
+    w0_log = (p0 * ld_lo).exp() * (p0 * ld_lo - 1) / (p0 * p0)
     # [1 - delta, 1]: int (1-L)^{e1} k(L) dL with k = L^{e2} exp(-2cs psi) [phi_rem].
     lb1 = d_hi.union(arb(1))
     y1 = 2 * lb1 - 1
     h1 = (e2 * lb1.log() - k2 * horner(md.psi_a, y1)).exp()
-    w1 = (A(c) * d_lo.log()).exp() / A(c)
+    ac = A(c)
+    w1 = (ac * ld_lo).exp() / ac
+    w1_log = (ac * ld_lo).exp() * (ac * ld_lo - 1) / (ac * ac)
     r0 = horner(md.rem_a, y0)
     r1 = horner(md.rem_a, y1)
+    psi0 = horner(md.psi_a, y0)
+    psi1 = horner(md.psi_a, y1)
     Z = h0 * w0 + z1 + z2 + h1 * w1
     N = h0 * r0 * w0 + n1 + n2 + h1 * r1 * w1
-    return Z, N
+    N_psi = h0 * psi0 * w0 + p1_i + p2_i + h1 * psi1 * w1
+    N_logL = h0 * w0_log + l1_i + l2_i + h1 * lb1.log() * w1
+    N_log1mL = h0 * (1 - lb0).log() * w0 + m1_i + m2_i + h1 * w1_log
+    return Z, N, N_psi, N_logL, N_log1mL
 
 
 def stage2(w):
@@ -512,12 +534,15 @@ def stage2(w):
         return res(False, 2, "C_tot", "C_tot must be positive")
     md = build_model(P)
     try:
-        Z, N = gibbs_integrals(P, md)
+        Z, N, N_psi, N_logL, N_log1mL = gibbs_integrals(P, md)
     except Exception:
         return res(False, 2, "integral", "integration raised:\n" + traceback.format_exc())
     if not (Z.lower() > 0 and Z.upper() < A(10 ** 6)):
         return res(False, 2, "integral", f"Z(G) enclosure not finite/positive: {fmtb(Z)}")
     E = N / Z
+    E_psi = N_psi / Z
+    E_logL = N_logL / Z
+    E_log1mL = N_log1mL / Z
     if not E.rad() < 1:
         return res(False, 2, "integral", f"E_G[phi_rem] enclosure too wide: {fmtb(E)}")
     r_lo, r_hi = poly_bounds(md.rem_a, arb(-1), arb(1))
@@ -529,7 +554,8 @@ def stage2(w):
            f"       N_rem = {fmtb(N, 20)}\n"
            f"       E_G[phi_rem] = {fmtb(E, 20)}, toll = 2 s E = {fmtb(toll, 20)}\n"
            f"       C_tot = {fq(c_tot, 15)} = B/(a(s-1)) {fmt(A(c_shell), 10)} + sum f/r {fmt(A(c_atoms), 10)}")
-    return res(True, 2, "ok", msg, Z=Z, N=N, E=E, toll=toll, C_tot=c_tot, fp=fingerprint(P))
+    return res(True, 2, "ok", msg, Z=Z, N=N, E=E, E_psi=E_psi, E_logL=E_logL, E_log1mL=E_log1mL,
+               toll=toll, C_tot=c_tot, fp=fingerprint(P))
 
 
 # --------------------------------------------------------------------------------------------------
@@ -575,9 +601,37 @@ def stage3(w, s2, record=RECORD):
         return res(False, 3, "margin", f"margin.lo = {fmt(margin.lower(), 15)} is not > 1/10^6\n       " + detail)
     if P["reserve"] is not None and not margin.lower() > A(P["reserve"]):
         return res(False, 3, "reserve", f"margin.lo = {fmt(margin.lower(), 15)} is not > reserve {P['reserve']}")
+
+    # Shell-moment & widening-lemma check (d_i' = d_i + max(0,-D)/n):
+    mu = s2["E_log1mL"] - s2["E_logL"]
+    E_F = 2 * A(s) * (s2["E_psi"] - s2["E_logL"]) - mu
+    H_ent = t_z + A(c) * E_F
+    J_log = A(c_tot).log() + 2 * A(s) * s2["E"]
+    height = E_F - H_ent + J_log - arb(2).log()
+    radius = height - mu
+    ell_lim = 2 * A(Fraction(59749, 1000)).log() - A(Fraction(4, 5))
+    room = radius - ell_lim - A(Fraction(4, 10 ** 8))
+    m0 = P["B"] / s + sum(P["fees"], Fraction(0))
+    credit = P["B"] * (Fraction(1, 1) / s - P["a"] * P["a"] / (s + 2))
+    real_bd = arb(64).log() * A(Fraction(2, 10 ** 8))
+    if not room.lower() > 0:
+        return res(False, 3, "widening_room", f"widening-lemma shell-radius room not > 0: {fmtb(room, 12)}")
+    if not (height - ell_lim - A(Fraction(1, 100))).lower() > 0:
+        return res(False, 3, "shell_height", f"height <= ell + 0.01: {fmtb(height, 12)}")
+    if not m0 < c_tot:
+        return res(False, 3, "widening_mass", f"M(0) = {m0} not < C_tot = {c_tot}")
+    if not credit >= Fraction(1, 4):
+        return res(False, 3, "real_credit", f"real-place credit = {credit} < 1/4")
+    if not real_bd.upper() < A(P["rpl"]).lower():
+        return res(False, 3, "real_loss", f"2*log(64)/10^8 = {fmtb(real_bd, 12)} not < real_places_loss")
+
+    shell_detail = (f"E[x] = {fmtb(mu, 12)}, E[2sG-x] = {fmtb(E_F, 12)}, height = {fmtb(height, 12)}, "
+                    f"radius = {fmtb(radius, 12)}\n"
+                    f"       widening room = {fmtb(room, 12)} > 0, M(0)/C_tot = {fmt(A(m0 / c_tot), 12)} < 1, "
+                    f"real credit = {fq(credit, 10)} >= 1/4")
     msg = (f"margin.lo = {fmt(margin.lower(), 15)} > 1/10^6; 2 - c = {fq(two_c)} < record {fq(record)}; "
-           f"{claim_txt}\n       " + detail)
-    return res(True, 3, "ok", msg, margin=margin)
+           f"{claim_txt}\n       " + detail + "\n       " + shell_detail)
+    return res(True, 3, "ok", msg, margin=margin, room=room)
 
 
 # --------------------------------------------------------------------------------------------------

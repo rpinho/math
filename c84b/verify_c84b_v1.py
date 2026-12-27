@@ -160,6 +160,20 @@ def lgamma(x):
     return sub(widen(r, iv(err)[1]), log_iv(iv(prod)))
 
 
+def digamma(x):
+    """Enclosure of digamma(x) = Gamma'(x)/Gamma(x), x > 0 rational: shift by 40 + Stirling (11 terms)."""
+    x = F(x)
+    need(x > 0, 'digamma domain')
+    z, hsum, ser = x + 40, F(0), -F(1, 2 * (x + 40))
+    for i in range(40):
+        hsum += F(1, x + i)
+    for k in range(1, 12):
+        ser -= BERN[k - 1] * F(1, 2 * k * z ** (2 * k))
+    err = abs(BERN[11]) * F(1, 24 * z ** 24)
+    r = add(log_iv(iv(z)), iv(ser))
+    return sub(widen(r, iv(err)[1]), iv(hsum))
+
+
 # ---------------- exact rational polynomials (low -> high) ----------------
 def trim(p):
     p = list(p)
@@ -263,12 +277,14 @@ def memo(fn):
     return g
 
 
-def dec(v, nd=12):
-    t = str((abs(v) * 10 ** nd) >> P).rjust(nd + 1, '0')
-    return ('-' if v < 0 else '') + t[:-nd] + '.' + t[-nd:]
+def dec(v, nd=12, ceil=False):
+    scale = 10 ** nd
+    q = -((-v * scale) >> P) if ceil else ((v * scale) >> P)
+    t = str(abs(q)).rjust(nd + 1, '0')
+    return ('-' if q < 0 else '') + t[:-nd] + '.' + t[-nd:]
 
 
-def ivs(a): return '[%s, %s]' % (dec(a[0]), dec(a[1]))
+def ivs(a): return '[%s, %s]' % (dec(a[0], 12, False), dec(a[1], 12, True))
 
 
 def search(name, root, fev, outside, inside):
@@ -393,22 +409,61 @@ def verify(W, say):
         term = pscale(pmul(term, wL), F(1, n))
         T = padd(T, term)
     TR = pmul(T, remL)
+    TP = pmul(T, psiL)
+    n_mom = max(len(TR), len(TP))
     rk = [F(1)]                              # B(al+k, be) = B(al, be) * rk[k]
-    for k in range(len(TR) - 1):
+    da_s, db_s = [F(0)], [F(0)]              # exact rational shifts for digamma derivatives
+    for k in range(n_mom - 1):
         rk.append(rk[-1] * F(al + k, al + be + k))
+        da_s.append(da_s[-1] + F(1, al + k) - F(1, al + be + k))
+        db_s.append(db_s[-1] - F(1, al + be + k))
     SZ = sum((x * y for x, y in zip(T, rk)), F(0))
     SN = sum((x * y for x, y in zip(TR, rk)), F(0))
+    SP = sum((x * y for x, y in zip(TP, rk)), F(0))
     Phi = sum(abs(p[j - 1] - (d[j - 1] if j <= 12 else 0)) * (2 if j % 2 == 0 else 1)
               for j in range(1, 15))
+    Psi_b = sum(abs(d[j - 1]) * (2 if j % 2 == 0 else 1) for j in range(1, 13))
     need(SZ > eps, 'stage 2: Z(G) enclosure not positive')
     ZB = (iv(SZ - eps)[0], iv(SZ + eps)[1])
     NB = (iv(SN - eps * Phi)[0], iv(SN + eps * Phi)[1])
+    PB = (iv(SP - eps * Psi_b)[0], iv(SP + eps * Psi_b)[1])
     E = dv(NB, ZB)
+    Epsi = dv(PB, ZB)
     logZ = add(sub(add(lgamma(al), lgamma(be)), lgamma(al + be)), log_iv(ZB))
     Ctot = F(B, a * (s - 1)) + sum((F(f, r) for f, r in zip(fees, rates)), F(0))
     toll = mul(iv(2 * s), E)
     say('[2] Taylor order N = %d (eps <= 1e-30); log Z(G) in %s' % (N, ivs(logZ)))
     say('    E_G[phi_rem] in %s; toll in %s; C_tot = %s' % (ivs(E), ivs(toll), Ctot))
+
+    # Stage 2b: Gibbs shell moments & widening-lemma width room (d_i' = d_i + max(0,-D)/n)
+    base_a = sub(digamma(al), digamma(al + be))
+    base_b = sub(digamma(be), digamma(al + be))
+    SL_a = sum((t * r * da for t, r, da in zip(T, rk, da_s)), F(0))
+    SL_b = sum((t * r * db for t, r, db in zip(T, rk, db_s)), F(0))
+    # Under Beta(al, be), E|log L| = -E[log L] = -base_a and E|log(1-L)| = -base_b
+    err_a = mul(iv(eps), neg(base_a))[1]
+    err_b = mul(iv(eps), neg(base_b))[1]
+    ElogL = dv(widen(add(iv(SL_a), mul(iv(SZ), base_a)), err_a), ZB)
+    Elog1mL = dv(widen(add(iv(SL_b), mul(iv(SZ), base_b)), err_b), ZB)
+    mu = sub(Elog1mL, ElogL)
+    E_F = sub(mul(iv(2 * s), sub(Epsi, ElogL)), mu)
+    H_ent = add(logZ, mul(iv(c), E_F))
+    J_log = add(log_iv(iv(Ctot)), toll)
+    height = sub(add(sub(E_F, H_ent), J_log), LN2)
+    radius = sub(height, mu)
+    ell_lim = sub(mul2(log_iv(iv(F(59749, 1000)))), iv(F(4, 5)))
+    room = sub(sub(radius, ell_lim), iv(F(4, 10 ** 8)))
+    M0 = F(B, s) + sum(fees, F(0))
+    need(room[0] > 0, 'stage 2b: widening-lemma shell-radius room not > 0: %s' % ivs(room))
+    need(sub(height, add(ell_lim, iv(F(1, 100))))[0] > 0, 'stage 2b: height <= ell + 0.01')
+    need(M0 < Ctot, 'stage 2b: M(0) = %s not < C_tot = %s' % (M0, Ctot))
+    credit = B * (F(1, s) - a * a * F(1, s + 2))
+    need(credit >= F(1, 4), 'stage 2b: real-place credit %s < 1/4' % credit)
+    real_bd = mul(iv(F(2, 10 ** 8)), log_iv(iv(64)))
+    need(real_bd[1] < iv(ext['real_places_loss'])[0], 'stage 2b: 2*log(64)/10^8 >= real_places_loss')
+    say('[2b] shell moments: E[x] in %s; E[2sG-x] in %s' % (ivs(mu), ivs(E_F)))
+    say('     height in %s; radius in %s; widening room in %s > 0' % (ivs(height), ivs(radius), ivs(room)))
+    say('     M(0)/C_tot in %s < 1; real credit = %s >= 1/4' % (ivs(iv(F(M0, Ctot))), credit))
 
     # Stage 3: margin
     t1 = mul(iv(1 - c), sub(iv(ext['log_rd']), log_iv(PI)))
