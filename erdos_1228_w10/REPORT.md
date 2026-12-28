@@ -1,5 +1,9 @@
 # Open Erdős Problems Wave 10: Explicit Machine-Verified Finite Witnesses for #155, #552, and #165
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25705143.svg)](https://doi.org/10.5281/zenodo.25705143)
+
+**Zenodo Archive:** [10.5281/zenodo.25705143](https://doi.org/10.5281/zenodo.25705143) (Concept DOI: [10.5281/zenodo.25705142](https://doi.org/10.5281/zenodo.25705142))
+
 This packet contains 15 explicit, machine-verified finite combinatorial witnesses across three Erdős problems listed with `status.state == "open"`, `informal_status.state == "open"`, and zero recorded proof claims in `teorth/erdosproblems` ([Erdős #155](https://www.erdosproblems.com/155), [Erdős #552](https://www.erdosproblems.com/552), and [Erdős #165](https://www.erdosproblems.com/165)), together with the C++17 search programs (`solvers/`), a SHA-256 manifest (`manifest.json`), and two standalone pure-integer Python verifiers (`verify_a.py` and `verify_b.py`) with no shared project modules.
 
 **Scope and literature-status note:** All three Erdős problems have `status.state == "open"`, `informal_status.state == "open"`, and no recorded proof claims in `teorth/erdosproblems` (`data/problems.yaml`, accessed 2026-12-28). Each witness establishes an explicit finite constructive lower bound ($F(N) \ge k$ for Sidon subsets of $\{1, \dots, N\}$ in #155; $R(C_4, S_n) \ge M + 1$ for cycle-star Ramsey numbers in #552; $R(3, k) \ge N + 1$ for off-diagonal triangle Ramsey numbers in #165) via exact integer verification; none of the witnesses are claimed to improve on all published records or to resolve the underlying asymptotic open problems. All reported gains are strictly relative to the explicit deterministic baselines tabulated below; stronger or matching published finite constructions exist outside these baselines:
