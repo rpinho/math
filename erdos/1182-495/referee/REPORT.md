@@ -14,7 +14,7 @@ To reproduce my verdict from this directory, run
 
 ~~~sh
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
-  nice -n 10 /Users/ricardo/dev/open-science/.venv/bin/python -Bu referee_verify.py
+  nice -n 10 python3 -Bu referee_verify.py
 ~~~
 
 My next editorial step would be to correct the BEFRS80 citation and the Nikiforov–Rousseau pagination in the producer's prior-art note. The theorem and its certificates are ready for the owner's review.

@@ -21,17 +21,17 @@ We disproved Conjecture 4 as stated and proved the complete, exact characterizat
 
 ## 2. Deliverables and Artifacts
 
-- [PROOF.md](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_sumfree/PROOF.md): Self-contained mathematical disproof and proof of Theorem 1 ($d = 3, 4, 5$) and Theorem 2 (every $d \ge 6$, covering Part A Exclusion, Part B Inclusion and $d = 3, 4, 5$ breakdown, and Part C Minimality).
-- [witnesses.json](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_sumfree/witnesses.json): Structured machine-checkable certificates for $d = 3..40$ (both Lemma 3 cutoffs and generating-function degrees), residue-class certificates for $d = 3, 4, 5$, affine symbolic proof data for $d \ge 6$, and negative controls.
+- [PROOF.md](./PROOF.md): Self-contained mathematical disproof and proof of Theorem 1 ($d = 3, 4, 5$) and Theorem 2 (every $d \ge 6$, covering Part A Exclusion, Part B Inclusion and $d = 3, 4, 5$ breakdown, and Part C Minimality).
+- [witnesses.json](./witnesses.json): Structured machine-checkable certificates for $d = 3..40$ (both Lemma 3 cutoffs and generating-function degrees), residue-class certificates for $d = 3, 4, 5$, affine symbolic proof data for $d \ge 6$, and negative controls.
   - **SHA-256 of `witnesses.json`:** `e40f8d4cd1523372c403614f0f25d653fb9e631bf363cda61176783fe6c07918`
-- [verify.py](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_sumfree/verify.py): Standalone pure-Python exact verifier (no external libraries, no producer imports).
-- [PRIOR_ART.md](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_sumfree/PRIOR_ART.md) and [STATUS.md](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_sumfree/STATUS.md): Prior-art survey, baseline reproduction, frozen protocol, and checkpoint log.
+- [verify.py](./verify.py): Standalone pure-Python exact verifier (no external libraries, no producer imports).
+- [PRIOR_ART.md](./PRIOR_ART.md) and [STATUS.md](./STATUS.md): Prior-art survey, baseline reproduction, frozen protocol, and checkpoint log.
 
 ## 3. Verification Status, Controls, and Why No Statistical Holdout Applies
 
 **Why no statistical holdout or SBS baseline applies:** This task settles an exact universal mathematical statement over $\mathbb{Z}_{\ge 1}$ rather than fitting a statistical or predictive model on noisy data. There is no train/test split or trivial/linear score metric; instead, soundness relies on producer/verifier separation, two mathematically independent exact proof engines, symbolic verification over $\mathbb{Z}[d]$, and explicit negative controls.
 
-All checks in [verify.py](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_sumfree/verify.py) passed in `4.74s` with exit code `0`:
+All checks in [verify.py](./verify.py) passed in `4.74s` with exit code `0`:
 1. **Dual Finite-Cutoff Certificates ($d = 3..40$, plus $d = 50, 100$):** Every $d \in \{3, \dots, 40\}$ (and $d \in \{50, 100\}$) passed both:
    - *Engine 1 (`verify_via_lemma3_greedy`):* Direct bitset greedy strict $3$-sumfree simulation up to the rigorous cutoff $K + Q m$ of van Berkel and Bosma Lemma 3 (`(Q - 6)m >= 2K`), cross-checked against a separate naive $O(|S|^3)$ loop for $d = 3..12$, plus Lemma A minimality checks.
    - *Engine 2 (`verify_via_generating_function`):* Exact integer polynomial arithmetic on $6 r_3(n) = [x^n](A(x)^3 - 3A(x)A(x^2) + 2A(x^3)) = [x^n] T(x)/(1 - x^{6m})^3$, checking every integer in $[2d, \max(\deg T, b_p)]$ and all $6m$ quadratic Newton-difference progressions $(\alpha, \beta, \gamma)$.
@@ -44,17 +44,17 @@ All checks in [verify.py](file:///Users/ricardo/dev/open-science/math_wave_1030/
    - `NC_d_nonminimal_period_multiple_2p`: Set-equivalent $2p = 12, 2m = 90$ representation at $d = 6$.
    - `NC_e_nonminimal_preperiod_shifted`: Set-equivalent $k + p = 15$ representation at $d = 6$.
 
-**Failed check logged during development:** On the first run of `verify.py`, `verify_small_residue_certificates` failed at line 409 on $d = 3$ because it bounded $3$-element sums from $1 + 5\mathbb{Z}_{\ge 0}$ by $1 + 1 + 1 = 3 \le 7 = \max(F_3)$, ignoring that strictness forces distinct summands ($1 + 6 + 11 = 18 > 7$). We replaced that bound in [verify.py](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_sumfree/verify.py#L417-L423) with an exact check over all strictly increasing triples in $A_d \cap [1, \max(F_d) - 1]$.
+**Failed check logged during development:** On the first run of `verify.py`, `verify_small_residue_certificates` failed at line 409 on $d = 3$ because it bounded $3$-element sums from $1 + 5\mathbb{Z}_{\ge 0}$ by $1 + 1 + 1 = 3 \le 7 = \max(F_3)$, ignoring that strictness forces distinct summands ($1 + 6 + 11 = 18 > 7$). We replaced that bound in [verify.py](./verify.py#L417-L423) with an exact check over all strictly increasing triples in $A_d \cap [1, \max(F_d) - 1]$.
 
 ## 4. Referee Self-Audit Verdict
 
-- `CONTROLS:` **No** assumption overrode what the controls show. Checked in [verify.py](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_sumfree/verify.py#L698-L742) via `nice -n 10 python3 verify.py`, which executed all `5` negative controls (`NC_a` through `NC_e`) against both Engine 1 and Engine 2 and verified `10/10` rejections (`"negative_controls_rejected": 5`), while cross-checking bitset greedy simulation against naive $O(|S|^3)$ simulation across `10` sequences ($d = 3..12$, exact match on every term).
-- `CONTRADICTING:` **No** contradicting data was dropped or ignored. Checked across all `38` parameter values $d = 3..40$ plus $d = 50, 100$ (`40` sequences total) in [witnesses.json](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_sumfree/witnesses.json) and [verify.py](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_sumfree/verify.py#L755-L796): all three deviations from the $d \ge 6$ formula ($d = 3, 4, 5$) are explicitly retained, proved, and explained in [PROOF.md](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_sumfree/PROOF.md#L118-L246) and Section 5 Part B(3).
-- `LABELS:` **No** label or paper annotation was trusted without checking raw definitions and source text. Checked directly against [2609.16843v2.tex.json.gz](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_sumfree/inputs/2609.16843v2.tex.json.gz) (`main.tex` lines 51-119 for $S_{f,g,h}, C_{f,g,h}, D_{f,g,h}, k, p, m$; lines 164-169 for Conjecture 4; lines 278-330 for Lemma 3; lines 1226-1335 confirming $(1, d-1, 2d-1)$ was omitted from Table 1), which is precisely how the paper's unverified `8d - 1` label and missed `d = 4` exception were caught.
+- `CONTROLS:` **No** assumption overrode what the controls show. Checked in [verify.py](./verify.py#L698-L742) via `nice -n 10 python3 verify.py`, which executed all `5` negative controls (`NC_a` through `NC_e`) against both Engine 1 and Engine 2 and verified `10/10` rejections (`"negative_controls_rejected": 5`), while cross-checking bitset greedy simulation against naive $O(|S|^3)$ simulation across `10` sequences ($d = 3..12$, exact match on every term).
+- `CONTRADICTING:` **No** contradicting data was dropped or ignored. Checked across all `38` parameter values $d = 3..40$ plus $d = 50, 100$ (`40` sequences total) in [witnesses.json](./witnesses.json) and [verify.py](./verify.py#L755-L796): all three deviations from the $d \ge 6$ formula ($d = 3, 4, 5$) are explicitly retained, proved, and explained in [PROOF.md](./PROOF.md#L118-L246) and Section 5 Part B(3).
+- `LABELS:` **No** label or paper annotation was trusted without checking raw definitions and source text. Checked directly against [2609.16843v2.tex.json.gz](./inputs/2609.16843v2.tex.json.gz) (`main.tex` lines 51-119 for $S_{f,g,h}, C_{f,g,h}, D_{f,g,h}, k, p, m$; lines 164-169 for Conjecture 4; lines 278-330 for Lemma 3; lines 1226-1335 confirming $(1, d-1, 2d-1)$ was omitted from Table 1), which is precisely how the paper's unverified `8d - 1` label and missed `d = 4` exception were caught.
 
 ## 5. Exact Reproduction Commands
 
-From `/Users/ricardo/dev/open-science/math_wave_1030/csweep_sumfree`:
+From `.`:
 
 ```bash
 # 1. Verify SHA-256 digest of witnesses.json
@@ -71,11 +71,11 @@ nice -n 10 python3 inputs/csweep1_verify_witnesses.py
 ## 6. Sources, Limitations, and Next Steps
 
 - **Sources:**
-  - Daan van Berkel and Wieb Bosma, *On $t$-sumfree sequences*, `arXiv:2609.16843v2 [math.NT]` (local archive [2609.16843v2.tex.json.gz](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_sumfree/inputs/2609.16843v2.tex.json.gz)).
+  - Daan van Berkel and Wieb Bosma, *On $t$-sumfree sequences*, `arXiv:2609.16843v2 [math.NT]` (local archive [2609.16843v2.tex.json.gz](./inputs/2609.16843v2.tex.json.gz)).
   - Neil J. Calkin and Steven R. Finch, *Conditions on Periodicity for SumFree Sets*, Experimental Mathematics 5:2 (1996), 131-137.
-  - Prior workspace baseline script [csweep1_verify_witnesses.py](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_sumfree/inputs/csweep1_verify_witnesses.py) (credited for the rational generating-function identity over $L = 6m$).
+  - Prior workspace baseline script [csweep1_verify_witnesses.py](./inputs/csweep1_verify_witnesses.py) (credited for the rational generating-function identity over $L = 6m$).
 - **Limitations:**
-  - Per the job specification (`Lean status: none`), the general $d \ge 6$ proof in [PROOF.md](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_sumfree/PROOF.md) is checked by a custom symbolic affine verifier in pure Python ([verify.py](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_sumfree/verify.py)) rather than a foundational proof assistant kernel.
+  - Per the job specification (`Lean status: none`), the general $d \ge 6$ proof in [PROOF.md](./PROOF.md) is checked by a custom symbolic affine verifier in pure Python ([verify.py](./verify.py)) rather than a foundational proof assistant kernel.
   - Our results resolve the boundary family $S_{1, d-1, 2d-1}$ ($f = 1, g = d - 1, h = 2d - 1$) completely, but do not address deeper uncovered families $S_{f, g, g+d}$ with $f + g \le d - 1$ (such as the five open triples in Remark 10 of `arXiv:2609.16843v2`).
 - **Next Steps:**
   - Investigate the next sub-boundary family $S_{1, d-2, 2d-2}$ ($f + g = d - 1$) across $d \ge 4$ (in Table 1 of `arXiv:2609.16843v2`, $(1, 3, 8), (1, 4, 10), (1, 5, 12), (1, 6, 14), (1, 7, 16), (1, 8, 18)$ show growing period lengths $6, 6, 32, 51, 74, 101$, suggesting a quadratic period family in $d$).

@@ -14,15 +14,15 @@ Shipped: Clean-room cross-family referee verification (`VERDICT: HOLDS`) of the 
 - **Referee controls (`controls.log`):** `1,518/1,518` feasible $(a, Q)$ pairs (`759` near + `759` tail) satisfied `true_rate <= recomputed_leaf_bound <= -0.001`; the $d = 10$ positive bare witness (`+0.00336352695 > +0.00336`) was rejected when `record[716]` was mutated `C -> N`; and `10/10` corrupted Case I certificates exited non-zero.
 
 ## Mandatory Audit Checks
-- `CONTROLS:` No — no assumption overrode what the controls show (`controls.log` lines 4–29, `verify.log` lines 8–18, run via `OPENBLAS_NUM_THREADS=1 nice -n 10 /Users/ricardo/dev/open-science/.venv/bin/python -B controls_referee.py`): `1,518/1,518` feasible $(a, Q)$ checks passed (`min_near_slack = 8.7899e-2`, `min_tail_slack = 9.8555e-2`); the $d = 10$ bare witness (`L = +0.00336352695`, line 12) caused immediate rejection under a naive leaf check (`record[716]`, $U = +0.01095225$, line 16); the old lower-cutoff formula failed by `+0.101660554` (line 17); and `10/10` corrupted certificates exited `1` (lines 19–29), including surgical `mutant_2_cutoff_below_B03` on `record[22]` (line 22).
+- `CONTROLS:` No — no assumption overrode what the controls show (`controls.log` lines 4–29, `verify.log` lines 8–18, run via `OPENBLAS_NUM_THREADS=1 nice -n 10 python3 -B controls_referee.py`): `1,518/1,518` feasible $(a, Q)$ checks passed (`min_near_slack = 8.7899e-2`, `min_tail_slack = 9.8555e-2`); the $d = 10$ bare witness (`L = +0.00336352695`, line 12) caused immediate rejection under a naive leaf check (`record[716]`, $U = +0.01095225$, line 16); the old lower-cutoff formula failed by `+0.101660554` (line 17); and `10/10` corrupted certificates exited `1` (lines 19–29), including surgical `mutant_2_cutoff_below_B03` on `record[22]` (line 22).
 - `CONTRADICTING:` No — no contradicting data, region, or tail was dropped or ignored (`controls.log` lines 5–17, `verify.log` lines 9–15, `finite.log` lines 6–15, `inputs/LEMMAS.md` lines 24 & 115): the positive bare first-moment region (`+0.00336352695`) is retained and certified via occupancy leaf `record[716]` (`L + g = -0.0171654 < -0.001`); all `759` upper-tail cells ($Q_{03} > q_*$) are evaluated alongside all `759` near cells ($Q_{03} \le q_*$); and the finite-$n$ bound counts all $(n+1)^4$ profiles, all $(10n+1)^5$ symmetric blue matrices $K$, and all $10n+1$ Case II hot counts $R$ without truncation.
 - `LABELS:` No — no stored bound or pre-assigned label was trusted without checking raw data (`arb_case1_referee.py` lines 78–103 & 330–710, `controls_referee.py` lines 51–73 & 185–278, `verify.log` lines 2–16, `controls.log` lines 4–29): SHA-256 digests were verified on raw `.gz` files; `arb_case1_referee.py` recomputed $U_t$, $B_{03}$, near occupancy, and binary-KL tail bounds directly from exact rational vertices (`15,523` outer / `15,446` exact Region C), tilts, and cutoffs; and `controls_referee.py` checked exact symmetry, nonnegativity, red-pair zeros, and row sums of $Q$ and assigned near/tail directly from $Q_{03} \le q_*$ vs. $Q_{03} > q_*$.
 
 ## Exact Reproduction Commands
 ```sh
-cd /Users/ricardo/dev/open-science/math_wave_1030/e1182kempe_referee2
+cd .
 export OPENBLAS_NUM_THREADS=1
-PYTHON=/Users/ricardo/dev/open-science/.venv/bin/python
+PYTHON=python3
 nice -n 10 "$PYTHON" -B arb_case1_referee.py | tee verify.log
 nice -n 10 "$PYTHON" -B arb_case1_referee.py --finite-only | tee finite.log
 nice -n 10 "$PYTHON" -B controls_referee.py | tee controls.log

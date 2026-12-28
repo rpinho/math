@@ -150,7 +150,7 @@ Fix an integer $x \ge n \ge 2$ and let $V' = V \setminus \{v\}$ ($|V'| = n - 1 \
 
 ### Reproduction Commands
 ```zsh
-cd /Users/ricardo/dev/open-science/math_wave_1030/csweep_dichrom_ref
+cd .
 nice -n 10 /usr/bin/time -l python3 referee_verify.py
 ```
 

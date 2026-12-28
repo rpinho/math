@@ -1,4 +1,4 @@
-Generated 12 negative controls in /var/folders/sd/cfrkn77d2vj0rlnzpnqhsf_w0000gn/T/c68_r4_controls_688v_djn
+Generated 12 negative controls in <TMPDIR>/c68_r4_controls_688v_djn
   [REJECTED] neg01_inflated_c: Inflated c from 4519/10000 to 46/100 (t_0 = c^2) [0.5s]
      Arb-320:  AssertionError: K_tail FAILED: [0.031694759430000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 3.96e-98] > analytic bound [0.0281271585760380922259856410527099180188440606101864197518028882366968620327642525011592733516 +/- 7.21e-95]
      MPFR-320: [MPFR-320 FAIL] K_tail analytic bound failed (margin=-3.568e-03)

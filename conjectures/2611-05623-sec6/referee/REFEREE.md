@@ -121,7 +121,7 @@ Every cusp order is a nonnegative integer, confirming $D \in M_w(\Gamma_0(72), \
 
 ## 5. Reproduction Commands & Compute Footprint
 
-Run from `/Users/ricardo/dev/open-science/math_wave_1030/csweep_2adic_ref`:
+Run from `.`:
 ```sh
 nice -n 10 /usr/bin/time -l python3 -B referee_verify.py
 ```

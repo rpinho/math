@@ -8,11 +8,11 @@
 ## 1. Scope, Clean-Room Isolation, and SHA-256 Hash Locks
 
 ### 1.1 Clean-Room Protocol
-- Audited **exclusively** the six staged files inside `/Users/ricardo/dev/open-science/math_wave_1030/e1182kempe_referee2/inputs/`:
+- Audited **exclusively** the six staged files inside `./inputs/`:
   - `inputs/PROOF.md`, `inputs/LEMMAS.md`, `inputs/REPORT.md`
   - `inputs/cert_case1.json.gz`, `inputs/cert_naive_ab.json.gz`, `inputs/cert_case2.json.gz`
-- Zero files outside `/Users/ricardo/dev/open-science/math_wave_1030/e1182kempe_referee2` were read, inspected, copied, or executed.
-- All verification and control code (`arb_case1_referee.py`, `controls_referee.py`) was written from scratch using `/Users/ricardo/dev/open-science/.venv/bin/python` (`python-flint 0.9.0` + Python standard library ONLY).
+- Zero files outside `.` were read, inspected, copied, or executed.
+- All verification and control code (`arb_case1_referee.py`, `controls_referee.py`) was written from scratch using `python3` (`python-flint 0.9.0` + Python standard library ONLY).
 
 ### 1.2 SHA-256 Certificate Hash Lock Check (`verify.log` lines 2–6)
 | Staged Archive | Expected SHA-256 (from sealed Round 1) | Measured SHA-256 | Status |
@@ -152,7 +152,7 @@ Define $g(a, q) = a \log f(q/a) = a \log\bigl(1 - (1 - q/a)^{10}\bigr)$ for $a >
 
 ## 5. Mandatory Referee Audit Answers & Verdict
 
-- **CONTROLS:** No — no assumption overrode what the controls show. Checked in `controls.log` lines 4–29 and `verify.log` lines 8–18 via `OPENBLAS_NUM_THREADS=1 nice -n 10 /Users/ricardo/dev/open-science/.venv/bin/python -B controls_referee.py`: all `1,518` feasible $(a, Q)$ pairs (`759` near + `759` tail) satisfied `true_rate <= recomputed_leaf_bound <= -0.001`; the $d = 10$ bare positive witness (`L = +0.00336352695 > +0.00336` at `controls.log` line 12) was rejected under a naive leaf check (`record[716]`, $U = +0.01095225$, line 16); the old lower-cutoff formula failed by `+0.101660554` (line 17); and `10/10` corrupted certificates exited `1` (`controls.log` lines 19–29), including surgical `mutant_2_cutoff_below_B03` (line 22).
+- **CONTROLS:** No — no assumption overrode what the controls show. Checked in `controls.log` lines 4–29 and `verify.log` lines 8–18 via `OPENBLAS_NUM_THREADS=1 nice -n 10 python3 -B controls_referee.py`: all `1,518` feasible $(a, Q)$ pairs (`759` near + `759` tail) satisfied `true_rate <= recomputed_leaf_bound <= -0.001`; the $d = 10$ bare positive witness (`L = +0.00336352695 > +0.00336` at `controls.log` line 12) was rejected under a naive leaf check (`record[716]`, $U = +0.01095225$, line 16); the old lower-cutoff formula failed by `+0.101660554` (line 17); and `10/10` corrupted certificates exited `1` (`controls.log` lines 19–29), including surgical `mutant_2_cutoff_below_B03` (line 22).
 - **CONTRADICTING:** No — no contradicting region, tail, or counterexample was dropped or ignored. Checked in `controls.log` lines 5–17, `verify.log` lines 9–15, `finite.log` lines 6–15, and `inputs/LEMMAS.md` lines 24 & 115: the positive bare first-moment region in C (`+0.00336352695`) is covered by occupancy leaf `record[716]` (`L + g = -0.0171654 < -0.001`); all `759` upper-tail cells ($Q_{03} > q_*$) are certified alongside all `759` near cells ($Q_{03} \le q_*$); and the finite sum in `finite.log` counts all $(n+1)^4$ profiles, all $(10n+1)^5$ symmetric blue matrices $K$ (zero typical-$K$ truncation), and all $10n+1$ Case II hot counts $R$.
 - **LABELS:** No — no stored certificate bound or pre-assigned label was trusted without checking raw data. Checked in `arb_case1_referee.py` lines 78–103 & 330–710, `controls_referee.py` lines 51–73 & 185–278, `verify.log` lines 2–16, and `controls.log` lines 4–29: SHA-256 hashes were computed over raw archive bytes; `arb_case1_referee.py` recomputed $U_t$, $B_{03}$, occupancy, and binary-KL bounds from scratch on both `15,523` outer sliced-box vertices and `15,446` exact Region C polytope vertices; and `controls_referee.py` checked symmetry, nonnegativity, red-pair zeros, and exact row sums on every $Q$ before classifying near vs. tail directly from $Q_{03} \le q_*$ vs. $Q_{03} > q_*$.
 

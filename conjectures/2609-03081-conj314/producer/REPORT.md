@@ -15,7 +15,7 @@ Conjecture 3.14 of Lewis & Won (`arXiv:2609.03081v1`, line 759 of `Nonattacking_
 By Proposition 3.15 (`prop:countlayered`) and Proposition 3.16 (`prop:layeredmax`) of Lewis & Won, the maximum number of rook placements over all layered permutations of shape $(m_1, 1, 1, \dots, 1, m_2)$ in $S_n$ is achieved when $m_1 = m_2 = m$ and equals
 $$L(n) = \max_{1 \le m \le \lfloor n/2 \rfloor} \sum_{k=1}^m \left[ S(m, k) \cdot k^{n - 2m} \cdot k! \right]^2.$$
 
-### Explicit Witness at $n = 17$ ([witness.json](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_rook/witness.json))
+### Explicit Witness at $n = 17$ ([witness.json](./witness.json))
 Let $w \in S_{17}$ be the **2-shell nested layered permutation** of composition shape $(5, 3, 1, 3, 5)$:
 $$w = (5, 4, 3, 2, 1, \; 8, 7, 6, \; 9, \; 12, 11, 10, \; 17, 16, 15, 14, 13).$$
 - **Witness count:** $|\operatorname{RP}(\operatorname{Grid}(w))| = \mathbf{104,476,798,194,769}$.
@@ -37,10 +37,10 @@ Complete comparison against every $(m, 1^{17-2m}, m)$ shape at $n = 17$ (and all
 | **$(5, 3, 1, 3, 5)$ [Witness $w$]** | **$104,476,798,194,769$** | **$1.0098\times$ (BEATS $L(17)$)** |
 
 ### Quadruple Independent Exact Verification Status
-1. **Pure-Python Across-Word Memoized Backtracking ([verify_counterexample.py](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_rook/verify_counterexample.py)):** Extracts the $32$ across words and $32$ down words directly from white-square runs of $\operatorname{Grid}(w)$ and computes $\operatorname{perm}(B_{\operatorname{Grid}(w)}) = 104,476,798,194,769$ using exact integer arithmetic (zero `math` imports, zero floating-point operations).
-2. **Pure-Python Down-Word Memoized Backtracking ([verify_counterexample.py](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_rook/verify_counterexample.py)):** Independently computes $\operatorname{perm}(B_{\operatorname{Grid}(w)}^T) = 104,476,798,194,769$.
-3. **C++ Row-Sweep Transfer-Matrix DP ([rook_engine.hpp](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_rook/src/rook_engine.hpp)):** Exact `unsigned __int128` row-by-row ASM/rook DP yields $104,476,798,194,769$.
-4. **C++ Exact Gray-Code Ryser Permanent ([verify_ryser17.cpp](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_rook/src/verify_ryser17.cpp)):** Eliminating the $8$ degree-$1$ forced rooks reduces $B_{\operatorname{Grid}(w)}$ from $32 \times 32$ to $24 \times 24$, on which unapproximated $2^{24}$ Gray-code Ryser yields $104,476,798,194,769$ in $< 0.1\text{ s}$.
+1. **Pure-Python Across-Word Memoized Backtracking ([verify_counterexample.py](./verify_counterexample.py)):** Extracts the $32$ across words and $32$ down words directly from white-square runs of $\operatorname{Grid}(w)$ and computes $\operatorname{perm}(B_{\operatorname{Grid}(w)}) = 104,476,798,194,769$ using exact integer arithmetic (zero `math` imports, zero floating-point operations).
+2. **Pure-Python Down-Word Memoized Backtracking ([verify_counterexample.py](./verify_counterexample.py)):** Independently computes $\operatorname{perm}(B_{\operatorname{Grid}(w)}^T) = 104,476,798,194,769$.
+3. **C++ Row-Sweep Transfer-Matrix DP ([rook_engine.hpp](./src/rook_engine.hpp)):** Exact `unsigned __int128` row-by-row ASM/rook DP yields $104,476,798,194,769$.
+4. **C++ Exact Gray-Code Ryser Permanent ([verify_ryser17.cpp](./src/verify_ryser17.cpp)):** Eliminating the $8$ degree-$1$ forced rooks reduces $B_{\operatorname{Grid}(w)}$ from $32 \times 32$ to $24 \times 24$, on which unapproximated $2^{24}$ Gray-code Ryser yields $104,476,798,194,769$ in $< 0.1\text{ s}$.
 
 ### Minimality of $n = 17$ and Behavior for $n = 10..20$
 Why does $(m, 1, \dots, 1, m)$ fail starting at $n = 17$? Once the central identity region $(1, \dots, 1)$ reaches length $7$ ($n - 2m = 7$ at $n = 17, m = 5$), replacing the outer ends of that identity core by a **second nested anti-diagonal shell** of size $3$ — forming $(5, 3, 1, 3, 5)$ — creates two additional yellow corner triangles of multi-rook flexibility whose Stirling-number amplification outweighs the loss of $6$ diagonal black squares. For $n \ge 17$, the 2-shell advantage grows rapidly:
@@ -63,7 +63,7 @@ Why does $(m, 1, \dots, 1, m)$ fail starting at $n = 17$? Once the central ident
 
 ## 2. Conjecture 3.9 (`conj:skewmerged`) Search & Structural Findings
 
-Conjecture 3.9 states that $w \in S_n$ is skew-merged (avoids `2143` and `3412`) iff $|\operatorname{RP}(\operatorname{Grid}(w))| \in \{1, 2\}$. Using an $O(n^2)$ exact bitmask residual-SCC classifier ([search_conj39.cpp](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_rook/src/search_conj39.cpp), [search_conj39.log](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_rook/search_conj39.log)):
+Conjecture 3.9 states that $w \in S_n$ is skew-merged (avoids `2143` and `3412`) iff $|\operatorname{RP}(\operatorname{Grid}(w))| \in \{1, 2\}$. Using an $O(n^2)$ exact bitmask residual-SCC classifier ([search_conj39.cpp](./src/search_conj39.cpp), [search_conj39.log](./search_conj39.log)):
 1. **Unconditional Exhaustive $S_{10}$ ($3,628,800$) & $S_{11}$ ($39,916,800$):** `0` counterexamples; exact matches `#RP=1: 48,620 / 184,756` and `#RP=2: 31,312 / 126,272`.
 2. **Exact Remark-3.4 Tree for $n = 10..14$ ($86,457,172$ extensions tested):** Because deleting value $n$ never increases $|\operatorname{RP}|$ (Proposition 3.3 / Remark 3.4), every $w \in S_n$ with $|\operatorname{RP}| \le 2$ extends some $w' \in S_{n-1}$ with $|\operatorname{RP}| \le 2$. Exhaustive expansion up to $n = 14$ proved `#(|RP| <= 2) == |SkewMerged(n)|` for all $n \le 14$ ($79,932$; $311,028$; $1,209,916$; $4,707,964$; $18,330,728$) — **zero counterexamples for $n \le 14$**.
 3. **Near-Skew-Merged Perturbations ($n = 10..20$):** Tested $5,500,132$ non-skew-merged candidates ($>500,000$ per $n$). **Zero counterexamples**, and the minimum rook count over non-skew-merged permutations is **`5`** for every $n = 4..20$ (never `2`, `3`, or `4`).
@@ -73,7 +73,7 @@ Conjecture 3.9 states that $w \in S_n$ is skew-merged (avoids `2143` and `3412`)
 
 ## 3. Reproduction Commands
 
-All commands run cleanly from `/Users/ricardo/dev/open-science/math_wave_1030/csweep_rook` within $\le 4$ threads at `nice -n 10`:
+All commands run cleanly from `.` within $\le 4$ threads at `nice -n 10`:
 
 ```bash
 # 1. Zero-dependency pure-Python exact verification of witness.json + sanity controls (~3 s)
@@ -102,14 +102,14 @@ nice -n 10 ./bin/minimize_conj314
 
 ## 4. Self-Review Verdict (`CONTROLS`, `CONTRADICTING`, `LABELS`)
 
-- `CONTROLS:` **No** — no assumption overrode what the controls show. Checked in [reproduce_and_validate.cpp](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_rook/src/reproduce_and_validate.cpp#L48-L162), [search_conj314.cpp](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_rook/src/search_conj314.cpp#L265-L290), and [verify_counterexample.py](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_rook/verify_counterexample.py#L254-L309) (`nice -n 10 python3 verify_counterexample.py`):
+- `CONTROLS:` **No** — no assumption overrode what the controls show. Checked in [reproduce_and_validate.cpp](./src/reproduce_and_validate.cpp#L48-L162), [search_conj314.cpp](./src/search_conj314.cpp#L265-L290), and [verify_counterexample.py](./verify_counterexample.py#L254-L309) (`nice -n 10 python3 verify_counterexample.py`):
   - Exact agreement between `RowSweepWorkspace` and naive Gray-code Ryser across all $46,233$ permutations of $n = 1..8$ plus $1,125$ random permutations of $n = 9..12$, and exact agreement on Proposition 3.15 across $1,330$ $(n, m_1, m_2)$ triples.
   - Pruned `PrefixBnBSolver` validated against unpruned exhaustive enumeration on $n = 8$ ($20,160$ half-space leaves vs $38$ pruned leaves, exact max $3,493$) and $n = 9$ ($181,440$ vs $108$, exact max $28,549$), and `FastLookaheadBnB` matched `PrefixBnBSolver` identically on $n = 10, 11, 12$.
   - Negative controls verified in `verify_counterexample.py`: Equation (2.1) non-permutation $3 \times 3$ grids evaluate to `0`; Zenodo witness `(2,7,4,8,1,6,3,5)` evaluates to `155`; and at $n = 16$, 2-shell `(5,2,1,1,2,5)` evaluates to `4,250,088,142,445 < L(16) = 4,493,953,750,501`.
-- `CONTRADICTING:` **No** — no contradicting or negative data was dropped or ignored. Checked in [search_conj39.log](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_rook/search_conj39.log#L1-L21), [search_conj314.log](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_rook/search_conj314.log#L15-L55), and [minimize_conj314.log](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_rook/minimize_conj314.log#L1-L12):
+- `CONTRADICTING:` **No** — no contradicting or negative data was dropped or ignored. Checked in [search_conj39.log](./search_conj39.log#L1-L21), [search_conj314.log](./search_conj314.log#L15-L55), and [minimize_conj314.log](./minimize_conj314.log#L1-L12):
   - All negative results — Conjecture 3.9 holding across all $86,457,172$ Remark-3.4 tree extensions ($n \le 14$) and $5,500,132$ near-skew-merged perturbations ($n = 10..20$), plus Conjecture 3.14 holding exhaustively for $n \le 14$ and across all $68,693$ ($n=15$) and $126,143$ ($n=16$) structured candidates and $>400,000$ SA evaluations — are reported in full in Sections 1 and 2 above.
   - All $8$ symmetric $(m, 1^{17-2m}, m)$ shapes and all $136$ asymmetric $(m_1, 1^{17-m_1-m_2}, m_2)$ shapes at $n = 17$ were checked in `verify_counterexample.py` lines 325–345 to verify none reaches `104,476,798,194,769`.
-- `LABELS:` **No** — no paper formula, label, or annotation was trusted without checking it against raw crossword-grid data. Checked in [Nonattacking_rook_placements_arxivsubmission.tex](file:///Users/ricardo/.gemini/antigravity-cli/brain/d7edb5d6-adc8-42ad-802a-ba57bca921dc/.system_generated/steps/6/output.txt#L712-L775) and [verify_counterexample.py](file:///Users/ricardo/dev/open-science/math_wave_1030/csweep_rook/verify_counterexample.py#L31-L78):
+- `LABELS:` **No** — no paper formula, label, or annotation was trusted without checking it against raw crossword-grid data. Checked in [Nonattacking_rook_placements_arxivsubmission.tex](file://<LOCAL_PATH>) and [verify_counterexample.py](./verify_counterexample.py#L31-L78):
   - Conjecture numbering (`3.9 = conj:skewmerged`, `3.10 = conj:rookcounts`, `3.14 = conj:maxlayered`) and shared `[conj]` counter were verified directly in the TeX source (lines 43–57, 712–762).
   - Instead of trusting Proposition 3.15's closed-form formula alone for $L(17)$, `verify_counterexample.py` (lines 327–332) explicitly constructs the $17 \times 17$ grid and extracts across/down words for every $(m, 1^{17-2m}, m)$ ($m = 1..8$), verifying `val_formula == val_grid` from raw white-square intersections before comparing against the witness $w$.
 
