@@ -1,5 +1,9 @@
 # Open Erdős Problems Wave 11: Explicit Machine-Verified Finite Witnesses for #142, #272, and #555
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25706699.svg)](https://doi.org/10.5281/zenodo.25706699)
+
+**Zenodo Archive:** [10.5281/zenodo.25706699](https://doi.org/10.5281/zenodo.25706699) (Concept DOI: [10.5281/zenodo.25706698](https://doi.org/10.5281/zenodo.25706698))
+
 This packet contains 15 explicit, machine-verified finite combinatorial witnesses across three Erdős problems listed with `status.state == "open"`, `informal_status.state == "open"`, and zero forum proof claims in `teorth/erdosproblems` ([Erdős #142](https://www.erdosproblems.com/142), [Erdős #272](https://www.erdosproblems.com/272), and [Erdős #555](https://www.erdosproblems.com/555)), together with the C++17 search programs (`solvers/`), a SHA-256 manifest (`manifest.json`), and two standalone pure-integer Python verifiers (`verify_a.py` and `verify_b.py`) with no shared project modules.
 
 **Scope and literature-status note:** All three Erdős problems have `status.state == "open"`, `informal_status.state == "open"`, and `0` recorded forum proof claims in `teorth/erdosproblems` (`data/problems.yaml`, accessed 2026-12-28). Each witness establishes an explicit finite constructive lower bound ($r_3(N) \ge k$ for 3-term arithmetic-progression-free subsets of $\{1, \dots, N\}$ in #142; $f(N) \ge t$ for set families in $\{1, \dots, N\}$ whose pairwise intersections are non-empty arithmetic progressions in #272; $R_k(C_4) \ge M + 1$ for $k$-color 4-cycle Ramsey numbers in #555) via exact integer verification. None of the 15 witnesses are claimed to break published records or to resolve the underlying open asymptotic or exact problems. All reported margins are strictly relative to the explicit deterministic baselines tabulated below; matching published finite constructions exist outside these baselines:
