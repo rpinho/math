@@ -1,5 +1,9 @@
 # Open Erdős Problems Wave 12: Explicit Machine-Verified Finite Witnesses and Exhaustive Exact Extensions for #585, #642, and #201
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25774620.svg)](https://doi.org/10.5281/zenodo.25774620)
+
+**Zenodo Archive:** [10.5281/zenodo.25774620](https://doi.org/10.5281/zenodo.25774620) (Concept DOI: [10.5281/zenodo.25774619](https://doi.org/10.5281/zenodo.25774619))
+
 This packet contains 16 explicit, machine-verified finite combinatorial witnesses across three Erdős problems listed with `status.state == "open"`, `informal_status.state == "open"`, and zero forum proof claims in `teorth/erdosproblems` ([Erdős #585](https://www.erdosproblems.com/585), [Erdős #642](https://www.erdosproblems.com/642), and [Erdős #201](https://www.erdosproblems.com/201)), together with C++17 search and exhaustive upper-bound programs (`solvers/`), a SHA-256 manifest (`manifest.json`), and two standalone pure-integer Python 3.10+ verifiers (`verify_a.py` and `verify_b.py`) with zero shared project modules.
 
 **Scope and literature-status note:** All three Erdős problems have `status.state == "open"`, `informal_status.state == "open"`, and `0` recorded forum proof claims in `teorth/erdosproblems` (`data/problems.yaml`, accessed 2026-12-30). Each witness establishes an explicit finite constructive lower bound via deterministic integer verification, and for `#585` and `#642` the accompanying C++17 exhaustive search programs additionally compute exact upper bounds beyond the current OEIS endpoints:
