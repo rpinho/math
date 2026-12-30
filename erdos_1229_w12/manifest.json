@@ -1,0 +1,166 @@
+{
+  "wave": "erdos_1229_w12",
+  "problems": [
+    "585",
+    "642",
+    "201"
+  ],
+  "witness_count": 16,
+  "witnesses": [
+    {
+      "problem": "585",
+      "path": "witnesses/e585_n15_m48.txt",
+      "bytes": 226,
+      "sha256": "b5b94913ad1f9a0d9f8b19ea0b3e7301364b34b30b0dc709f11a64c9f29139b5",
+      "n": 15,
+      "m": 48,
+      "lower_bound": 48,
+      "exact_proved": true
+    },
+    {
+      "problem": "585",
+      "path": "witnesses/e585_n16_m53.txt",
+      "bytes": 251,
+      "sha256": "f00522b9c405fc54c9b53284fac6a83cd4f1c890adba89d0c2e1d852f569cef0",
+      "n": 16,
+      "m": 53,
+      "lower_bound": 53,
+      "exact_proved": true
+    },
+    {
+      "problem": "585",
+      "path": "witnesses/e585_n17_m58.txt",
+      "bytes": 288,
+      "sha256": "9937196d4d2f4f62815566b94df498b528815bf878a92b99a9d0e7281de928c7",
+      "n": 17,
+      "m": 58,
+      "lower_bound": 58,
+      "exact_proved": false
+    },
+    {
+      "problem": "585",
+      "path": "witnesses/e585_n18_m62.txt",
+      "bytes": 323,
+      "sha256": "4fd4e056923ad13bd93624bd8225a2425295af065adb96cf52ed7e19e2dab78e",
+      "n": 18,
+      "m": 62,
+      "lower_bound": 62,
+      "exact_proved": false
+    },
+    {
+      "problem": "585",
+      "path": "witnesses/e585_n19_m66.txt",
+      "bytes": 350,
+      "sha256": "93e3f697ddd0721e433b256fae01a4228b7ffc1bfcf24cc3b4beebf4103ec535",
+      "n": 19,
+      "m": 66,
+      "lower_bound": 66,
+      "exact_proved": false
+    },
+    {
+      "problem": "585",
+      "path": "witnesses/e585_n20_m71.txt",
+      "bytes": 372,
+      "sha256": "796d124053e10e179eae12f99063abbde9f8a67c1e9a24f5ef15f6a4a97c84ab",
+      "n": 20,
+      "m": 71,
+      "lower_bound": 71,
+      "exact_proved": false
+    },
+    {
+      "problem": "642",
+      "path": "witnesses/e642_n19_m50.txt",
+      "bytes": 233,
+      "sha256": "77cf27ab6dec987e4974e37bbc32d616b9f62b2968a59c063c36fa68f92a27d9",
+      "n": 19,
+      "m": 50,
+      "lower_bound": 50,
+      "exact_proved": true
+    },
+    {
+      "problem": "642",
+      "path": "witnesses/e642_n20_m53.txt",
+      "bytes": 248,
+      "sha256": "b79f1684230d1344f6f990b64b4a374952f1763a763b0d258c0e29a911220586",
+      "n": 20,
+      "m": 53,
+      "lower_bound": 53,
+      "exact_proved": true
+    },
+    {
+      "problem": "642",
+      "path": "witnesses/e642_n21_m56.txt",
+      "bytes": 263,
+      "sha256": "bba03734a7037d359f461935b84ceb0b552d7e78637a7fc2d65e14bacf0c36fb",
+      "n": 21,
+      "m": 56,
+      "lower_bound": 56,
+      "exact_proved": true
+    },
+    {
+      "problem": "642",
+      "path": "witnesses/e642_n22_m59.txt",
+      "bytes": 278,
+      "sha256": "7eac741eadf39c1a648262b4c5c449b732dcce4549949b036a21b224ca4f4881",
+      "n": 22,
+      "m": 59,
+      "lower_bound": 59,
+      "exact_proved": true
+    },
+    {
+      "problem": "642",
+      "path": "witnesses/e642_n23_m62.txt",
+      "bytes": 293,
+      "sha256": "c5986762e2e90543d7e0d4680fb8f7b40626b30930b7069ec91d8c08476b57e0",
+      "n": 23,
+      "m": 62,
+      "lower_bound": 62,
+      "exact_proved": true
+    },
+    {
+      "problem": "201",
+      "path": "witnesses/e201_n160_k64.txt",
+      "bytes": 218,
+      "sha256": "34cf0e65d3749e368c6fc8c0f9002083253885d4c6e6e24a13334781a5711a3c",
+      "n": 160,
+      "k": 64,
+      "lower_bound": 64
+    },
+    {
+      "problem": "201",
+      "path": "witnesses/e201_n180_k69.txt",
+      "bytes": 237,
+      "sha256": "6e639424d50491a8f2ef736250a6eba8db6febd90735979eb1f007dd987b146f",
+      "n": 180,
+      "k": 69,
+      "lower_bound": 69
+    },
+    {
+      "problem": "201",
+      "path": "witnesses/e201_n200_k75.txt",
+      "bytes": 264,
+      "sha256": "c5b79771a17d13e5d9afc148a7483d04dedb2b5d95d3f3200b5454ebd987bc4e",
+      "n": 200,
+      "k": 75,
+      "lower_bound": 75
+    },
+    {
+      "problem": "201",
+      "path": "witnesses/e201_n220_k80.txt",
+      "bytes": 285,
+      "sha256": "a7c00710331200a5aff3160076e3ae9e3e45d2f7524706d5cf0b1d4def1c4339",
+      "n": 220,
+      "k": 80,
+      "lower_bound": 80
+    },
+    {
+      "problem": "201",
+      "path": "witnesses/e201_n250_k91.txt",
+      "bytes": 333,
+      "sha256": "c31f20bf0a1f6e265f0486b10d30d95c845ab5e62f977f286d642d4b8526ddad",
+      "n": 250,
+      "k": 91,
+      "lower_bound": 91
+    }
+  ]
+}
